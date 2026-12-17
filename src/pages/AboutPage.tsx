@@ -124,9 +124,9 @@ export const AboutPage: React.FC = () => {
               </a>
               <a
                 href={`tel:${SITE.phone}`}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/30 text-white hover:border-[#E29415] hover:text-[#E29415] font-mono text-xs tracking-widest uppercase transition-colors"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/30 bg-black/30 backdrop-blur-sm text-white hover:border-[#E29415] hover:text-[#E29415] font-sans font-bold text-sm md:text-[15px] tracking-[0.02em] tabular-nums transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#E29415]" />
+                <Phone className="w-4 h-4 text-[#E29415]" />
                 <span>{SITE.phoneDisplay}</span>
               </a>
             </div>

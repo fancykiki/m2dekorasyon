@@ -190,9 +190,9 @@ export const CatalogPage: React.FC = () => {
       className="min-h-screen bg-[#F8F6F0] text-[#141517] flex flex-col"
       style={{ WebkitTouchCallout: 'none' } as React.CSSProperties}
     >
-      <Navbar currentLang="TR" onToggleLang={() => {}} />
+      <Navbar solid currentLang="TR" onToggleLang={() => {}} />
 
-      <main className="flex-1 flex flex-col pt-24 md:pt-28 pb-10">
+      <main className="flex-1 flex flex-col pt-28 md:pt-36 lg:pt-40 pb-10">
         {/* header strip */}
         <div className="px-6 md:px-12">
           <div className="max-w-7xl mx-auto">

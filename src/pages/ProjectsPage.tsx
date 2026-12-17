@@ -25,7 +25,7 @@ export const ProjectsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#141517] selection:bg-[#E29415] selection:text-white">
       {/* Top Navigation */}
-      <Navbar currentLang="TR" onToggleLang={() => {}} />
+      <Navbar solid currentLang="TR" onToggleLang={() => {}} />
 
       <main>
         {/* Page Header */}

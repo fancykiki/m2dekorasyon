@@ -98,11 +98,11 @@ export const ContactPage: React.FC = () => {
                   MÜŞTERİ HATTI
                 </span>
                 <h3 className="text-base font-bold text-[#141517] mb-2">Telefon</h3>
-                <p className="text-xs text-[#141517]/70 font-light leading-relaxed mb-1">
-                  Sabit: <a href={`tel:${SITE.phone}`} className="font-medium text-[#141517] hover:text-[#E29415]">{SITE.phoneDisplay}</a>
+                <p className="text-sm text-[#141517]/75 font-sans leading-relaxed mb-1">
+                  Sabit: <a href={`tel:${SITE.phone}`} className="font-bold text-[#141517] hover:text-[#E29415] tabular-nums">{SITE.phoneDisplay}</a>
                 </p>
-                <p className="text-xs text-[#141517]/70 font-light leading-relaxed">
-                  GSM: <a href={`tel:+${SITE.whatsapp}`} className="font-medium text-[#141517] hover:text-[#E29415]">{SITE.whatsappDisplay}</a>
+                <p className="text-sm text-[#141517]/75 font-sans leading-relaxed">
+                  GSM: <a href={`tel:+${SITE.whatsapp}`} className="font-bold text-[#141517] hover:text-[#E29415] tabular-nums">{SITE.whatsappDisplay}</a>
                 </p>
               </div>
               <a

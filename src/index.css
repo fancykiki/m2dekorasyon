@@ -34,11 +34,15 @@ html.lenis body {
     --accent-amber-light: #F5A623;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #F8F6F0;
     color: #141517;
-    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-editorial {

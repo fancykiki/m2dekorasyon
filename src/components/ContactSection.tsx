@@ -85,10 +85,10 @@ export const ContactSection: React.FC = () => {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="text-left">
-                    <span className="text-sm font-semibold text-[#141517] group-hover:text-[#E29415] transition-colors block font-mono">
+                    <span className="text-base md:text-lg font-bold text-[#141517] group-hover:text-[#E29415] transition-colors block font-sans tracking-[0.02em] tabular-nums">
                       {SITE.phoneDisplay}
                     </span>
-                    <span className="text-[10px] font-mono text-[#66686F]">
+                    <span className="text-[11px] font-sans text-[#66686F]">
                       {SITE.openingHours}
                     </span>
                   </div>

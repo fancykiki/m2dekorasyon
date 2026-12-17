@@ -104,14 +104,14 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href={`tel:${SITE.phone}`} className="flex items-center gap-2.5 text-[#66686F] hover:text-[#141517] transition-colors">
-                  <Phone className="w-3.5 h-3.5 text-[#E29415] shrink-0" />
+                <a href={`tel:${SITE.phone}`} className="flex items-center gap-2.5 text-[#141517] hover:text-[#E29415] transition-colors font-sans text-sm md:text-[15px] font-bold tracking-[0.02em] tabular-nums">
+                  <Phone className="w-4 h-4 text-[#E29415] shrink-0" />
                   <span>{SITE.phoneDisplay}</span>
                 </a>
               </li>
               <li>
-                <a href={waLink('Merhaba M2 Dekorasyon, bilgi almak istiyorum.')} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 text-[#66686F] hover:text-[#141517] transition-colors">
-                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+                <a href={waLink('Merhaba M2 Dekorasyon, bilgi almak istiyorum.')} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 text-[#141517] hover:text-[#25D366] transition-colors font-sans text-sm md:text-[15px] font-bold tracking-[0.02em] tabular-nums">
+                  <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
                   <span>{SITE.whatsappDisplay}</span>
                 </a>
               </li>

@@ -490,9 +490,10 @@ export const CinematicSceneSequence: React.FC<CinematicSceneSequenceProps> = ({ 
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full z-0 pointer-events-none" />
 
-        {/* Atmosphere — vignette + top/bottom falloff */}
+        {/* Atmosphere — vignette + top/bottom/left falloff */}
         <div className="absolute inset-0 z-10 pointer-events-none bg-[radial-gradient(120%_90%_at_50%_38%,transparent_35%,rgba(0,0,0,0.62)_100%)]" />
         <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-black/70 via-transparent to-black/75" />
+        <div className="hidden sm:block absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
 
         {/* Loading veil — lifts as soon as the first frame is decoded */}
         {!ready && (
@@ -513,7 +514,7 @@ export const CinematicSceneSequence: React.FC<CinematicSceneSequenceProps> = ({ 
         </div>
 
         {/* Editorial beat — bottom-anchored on mobile so it never covers the architecture */}
-        <div className="absolute inset-0 z-30 flex items-end pb-32 sm:items-center sm:pb-0 pointer-events-none">
+        <div className="absolute inset-0 z-30 flex items-end pb-32 sm:items-center sm:pt-24 lg:pt-28 sm:pb-12 pointer-events-none">
           <div className="w-full max-w-7xl mx-auto px-6 sm:px-12">
             <div key={activeBeat} className="hero-beat max-w-2xl">
               <div className="text-[9px] sm:text-xs font-mono tracking-[0.35em] uppercase text-[#E29415] mb-3 sm:mb-6">

@@ -158,7 +158,7 @@ export const TransformationSlider: React.FC = () => {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative w-full aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9] overflow-hidden cursor-ew-resize border border-black/8 shadow-[0_20px_60px_-20px_rgba(20,21,23,0.12)] bg-[#EFECE4] touch-none focus:outline-none focus:ring-2 focus:ring-[#E29415] rounded-xs"
+          className="relative w-full aspect-[4/5] sm:aspect-[16/9] lg:aspect-[16/9] max-h-[680px] overflow-hidden cursor-ew-resize border border-black/8 shadow-[0_20px_60px_-20px_rgba(20,21,23,0.12)] bg-[#EFECE4] touch-none focus:outline-none focus:ring-2 focus:ring-[#E29415] rounded-xs"
         >
           {/* AFTER Image (Full container base layer) */}
           <div className="absolute inset-0 w-full h-full pointer-events-none">

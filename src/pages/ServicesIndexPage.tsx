@@ -7,7 +7,7 @@ import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
 
 export const ServicesIndexPage: React.FC = () => (
   <div className="min-h-screen bg-[#F8F6F0] text-[#141517] selection:bg-[#E29415] selection:text-white">
-    <Navbar currentLang="TR" onToggleLang={() => {}} />
+    <Navbar solid currentLang="TR" onToggleLang={() => {}} />
 
     <main>
       <header className="px-6 md:px-12 pt-32 pb-14 md:pt-44 md:pb-20 bg-[#F4F1EA] border-b border-black/8">
@@ -125,9 +125,9 @@ export const ServicesIndexPage: React.FC = () => (
             </a>
             <a
               href={`tel:${SITE.phone}`}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xs border border-black/15 bg-white text-[#141517] font-mono text-[11px] md:text-xs tracking-widest uppercase hover:border-[#E29415] hover:text-[#E29415] transition-colors"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xs border border-black/15 bg-white text-[#141517] font-sans font-bold text-sm md:text-[15px] tracking-[0.02em] tabular-nums hover:border-[#E29415] hover:text-[#E29415] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#E29415]" />
+              <Phone className="w-4 h-4 text-[#E29415]" />
               <span>{SITE.phoneDisplay}</span>
             </a>
           </div>

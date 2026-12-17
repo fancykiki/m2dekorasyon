@@ -8,6 +8,8 @@ import { SERVICES, servicePath, SITE, CATALOG, waLink } from '../data/services';
 interface NavbarProps {
   currentLang?: 'TR' | 'EN';
   onToggleLang?: () => void;
+  /** Use light solid header from y=0 on pages with a light background. */
+  solid?: boolean;
 }
 
 const WA_TEXT = 'Merhaba, M2 Dekorasyon hizmetleriniz hakkında bilgi almak istiyorum.';
@@ -18,10 +20,11 @@ const isOpenNow = () => {
   return h >= 9 && h < 19;
 };
 
-export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang, solid = false }) => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(() => isOpenNow());
+  const isLight = solid || isScrolled;
 
   // The progress bar is written straight to the DOM: putting it in React state
   // re-rendered the whole header on every scroll frame.
@@ -105,65 +108,67 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
 
       <header
         className={`fixed top-0 left-0 w-full z-40 transition-[background-color,backdrop-filter,border-color,color] duration-500 ${
-          isScrolled
-            ? 'bg-[#F8F6F0]/92 backdrop-blur-xl border-b border-black/8 shadow-[0_15px_40px_-20px_rgba(20,21,23,0.08)] text-[#141517]'
+          isLight
+            ? 'bg-[#F8F6F0]/95 backdrop-blur-xl border-b border-black/8 shadow-[0_15px_40px_-20px_rgba(20,21,23,0.08)] text-[#141517]'
             : 'bg-gradient-to-b from-[#050505]/92 via-[#050505]/45 to-transparent border-b border-transparent text-white'
         }`}
       >
         {/* ── utility strip: real contact data, collapses away once you scroll ── */}
         <div
-          className={`hidden lg:block overflow-hidden border-b border-white/[0.07] transition-[max-height,opacity] duration-500 ease-out ${
+          className={`hidden lg:block overflow-hidden border-b transition-[max-height,opacity] duration-500 ease-out ${
+            isLight ? 'border-black/8' : 'border-white/[0.07]'
+          } ${
             isScrolled ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'
           }`}
         >
           <div className="max-w-[1500px] mx-auto px-6 xl:px-12 h-10 flex items-center justify-between text-[10px] font-mono tracking-[0.14em] uppercase">
-            <div className="flex items-center gap-6 text-white/45">
+            <div className={`flex items-center gap-6 ${isLight ? 'text-[#141517]/65' : 'text-white/55'}`}>
               <a
                 href={SITE.maps}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 hover:text-white transition-colors"
+                className={`flex items-center gap-1.5 transition-colors ${isLight ? 'hover:text-[#141517]' : 'hover:text-white'}`}
               >
                 <MapPin className="w-3 h-3 text-[#E29415]" />
                 <span>{SITE.district} / {SITE.city}</span>
               </a>
-              <span className="w-px h-3 bg-white/10" />
+              <span className={`w-px h-3 ${isLight ? 'bg-black/10' : 'bg-white/10'}`} />
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3 h-3 text-[#E29415]" />
                 <span>{SITE.hours}</span>
                 <span className="flex items-center gap-1.5 ml-1.5">
                   <span className="relative flex w-1.5 h-1.5">
                     {open && (
-                      <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-70 animate-ping" />
+                      <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-70 animate-ping" />
                     )}
                     <span
                       className={`relative inline-flex w-1.5 h-1.5 rounded-full ${
-                        open ? 'bg-emerald-400' : 'bg-white/25'
+                        open ? 'bg-emerald-500' : isLight ? 'bg-black/25' : 'bg-white/25'
                       }`}
                     />
                   </span>
-                  <span className={open ? 'text-emerald-400' : 'text-white/35'}>
+                  <span className={open ? (isLight ? 'text-emerald-700 font-semibold' : 'text-emerald-400') : (isLight ? 'text-[#141517]/40' : 'text-white/35')}>
                     {open ? 'ŞU AN AÇIK' : 'ŞU AN KAPALI'}
                   </span>
                 </span>
               </span>
             </div>
 
-            <div className="flex items-center gap-5 text-white/45">
+            <div className={`flex items-center gap-5 ${isLight ? 'text-[#141517]/65' : 'text-white/55'}`}>
               <a
                 href={`mailto:${SITE.email}`}
-                className="flex items-center gap-1.5 hover:text-white transition-colors normal-case tracking-normal"
+                className={`flex items-center gap-1.5 transition-colors normal-case tracking-normal ${isLight ? 'hover:text-[#141517]' : 'hover:text-white'}`}
               >
                 <Mail className="w-3 h-3 text-[#E29415]" />
                 <span>{SITE.email}</span>
               </a>
-              <span className="w-px h-3 bg-white/10" />
+              <span className={`w-px h-3 ${isLight ? 'bg-black/10' : 'bg-white/10'}`} />
               <a
                 href={SITE.instagram}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="hover:text-white transition-colors"
+                className={`transition-colors ${isLight ? 'hover:text-[#141517]' : 'hover:text-white'}`}
               >
                 <Instagram className="w-3.5 h-3.5" />
               </a>
@@ -172,17 +177,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="hover:text-white transition-colors"
+                className={`transition-colors ${isLight ? 'hover:text-[#141517]' : 'hover:text-white'}`}
               >
                 <Facebook className="w-3.5 h-3.5" />
               </a>
-              <span className="w-px h-3 bg-white/10" />
+              <span className={`w-px h-3 ${isLight ? 'bg-black/10' : 'bg-white/10'}`} />
               <button
                 onClick={onToggleLang}
                 id="lang-toggle-btn"
-                className="tracking-[0.2em] text-white/45 hover:text-white transition-colors"
+                className={`tracking-[0.2em] transition-colors ${isLight ? 'text-[#141517]/65 hover:text-[#141517]' : 'text-white/55 hover:text-white'}`}
               >
-                TR <span className="text-white/20">/</span> EN
+                TR <span className={isLight ? 'text-black/20' : 'text-white/20'}>/</span> EN
               </button>
             </div>
           </div>
@@ -209,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
                 height={373}
                 draggable={false}
                 className={`w-auto object-contain transition-all duration-500 group-hover:scale-105 drop-shadow-sm ${
-                  isScrolled ? 'h-13 sm:h-14 md:h-16' : 'h-20 sm:h-24 md:h-26 lg:h-28'
+                  isScrolled ? 'h-13 sm:h-14 md:h-15' : 'h-16 sm:h-18 md:h-20 lg:h-20'
                 }`}
               />
               <span className="absolute -inset-3 rounded-2xl bg-[#E29415]/0 group-hover:bg-[#E29415]/10 blur-xl transition-all duration-500 pointer-events-none" />
@@ -217,13 +222,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
           </a>
 
           {/* desktop nav */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
             {navLinks.map((link) => (
               <div key={link.label} className="relative group/nav py-2">
                 <a
                   href={link.href}
-                  className={`flex items-center gap-1 text-[10px] font-medium tracking-[0.2em] uppercase transition-colors relative group ${
-                    isScrolled ? 'text-[#141517]/75 hover:text-[#141517]' : 'text-[#F5F5F5]/70 hover:text-white'
+                  className={`flex items-center gap-1 text-[10px] font-medium tracking-[0.18em] uppercase transition-colors relative group whitespace-nowrap ${
+                    isLight ? 'text-[#141517]/80 hover:text-[#141517]' : 'text-[#F5F5F5]/85 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -298,15 +303,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
           </nav>
 
           {/* actions */}
-          <div className="hidden sm:flex items-center gap-3 lg:gap-4 shrink-0">
+          <div className="hidden sm:flex items-center gap-2.5 lg:gap-3 shrink-0">
             <a
               href={`tel:${SITE.phone}`}
-              className={`hidden xl:flex items-center gap-2 text-[11px] font-mono transition-colors ${
-                isScrolled ? 'text-[#141517]/80 hover:text-black' : 'text-white/65 hover:text-white'
+              className={`hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-xs font-sans text-[15px] 2xl:text-base font-bold tracking-[0.02em] tabular-nums whitespace-nowrap border transition-all duration-300 ${
+                isLight
+                  ? 'border-black/15 bg-white text-[#141517] hover:border-[#E29415] hover:text-[#E29415] shadow-[0_2px_10px_rgba(20,21,23,0.05)]'
+                  : 'border-white/25 bg-black/50 backdrop-blur-md text-white hover:border-[#E29415] hover:text-[#F5A623]'
               }`}
             >
-              <Phone className="w-3.5 h-3.5 text-[#E29415]" />
-              <span className="tracking-wider">{SITE.phoneDisplay}</span>
+              <Phone className="w-4 h-4 text-[#E29415] shrink-0" />
+              <span>{SITE.phoneDisplay}</span>
             </a>
 
             {/* PDF Catalog Button */}
@@ -315,7 +322,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
               id="nav-catalog-pdf-btn"
               aria-label="M2 Dekorasyon PDF Kataloğu"
               className={`group relative flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 sm:py-2 text-[10px] sm:text-[11px] font-mono tracking-[0.12em] uppercase transition-all duration-300 rounded-xs border ${
-                isScrolled
+                isLight
                   ? 'border-black/15 bg-white text-[#141517] hover:border-red-500/50 hover:text-red-600 shadow-[0_2px_12px_rgba(20,21,23,0.05)]'
                   : 'border-white/25 bg-black/45 backdrop-blur-md text-white hover:border-red-400 hover:text-red-300'
               }`}
@@ -363,7 +370,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
               href="/iletisim/"
               id="nav-consultation-btn"
               className={`hidden sm:flex group relative px-4 sm:px-5 py-2 sm:py-2.5 text-[10px] font-mono tracking-[0.15em] uppercase overflow-hidden items-center gap-1.5 transition-colors duration-300 rounded-xs ${
-                isScrolled
+                isLight
                   ? 'text-[#141517] border border-black/20 hover:text-white hover:border-[#E29415]'
                   : 'text-[#F5F5F5] border border-white/20 hover:text-black hover:border-[#E29415]'
               }`}
@@ -379,7 +386,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLang = 'TR', onToggleLang
             id="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`lg:hidden p-2 -mr-2 transition-colors ${
-              isScrolled ? 'text-[#141517]' : 'text-white/80 hover:text-white'
+              isLight ? 'text-[#141517]' : 'text-white/80 hover:text-white'
             }`}
             aria-label={mobileMenuOpen ? 'Menüyü Kapat' : 'Menüyü Aç'}
             aria-expanded={mobileMenuOpen}
